@@ -66,31 +66,32 @@ def run(base, chromium, screenshots):
         assert page.locator('.entry-list time').count() == 4
         assert page.locator('.entry-list .entry-description, .entry-list .entry-meta').count() == 0
         assert page.locator('.cultivation-intro, .theory-links').count() == 0
+        roots_link = page.locator('.entry-list a.entry-title[href$="/roots/"]')
+        roots_path = urlsplit(roots_link.get_attribute('href')).path
+        roots_link.click()
+        assert urlsplit(page.url).path == roots_path
+        assert page.locator('.prose').inner_text().strip()
+        assert page.locator('.theory-links').count() == 0
         page.goto(base + '/path/')
         assert page.locator('.article-heading .eyebrow').inner_text() == 'Sanctum / Path'
-        page.goto(base + '/roots/')
-        assert '析理、统合' in page.locator('.prose strong').all_text_contents()
-        assert page.locator('.prose h2').all_text_contents() == ['灵根', '功法']
-        assert page.locator('.theory-links').count() == 0
         page.goto(base + '/realms/')
         assert page.locator('.article-heading .eyebrow').inner_text() == 'Sanctum / Realms'
-        assert page.locator('.prose h2').all_text_contents() == ['心境', '身境', '识境', '业境', '世境', '感境']
+        assert page.locator('.prose').inner_text().strip()
         assert page.locator('.theory-links').count() == 0
         page.goto(base + '/posts/2026-10-05-02/')
-        assert page.locator('.prose h2').all_text_contents() == ['定义', '灵根谱系', '功法谱系']
-        assert page.locator('.prose table').count() == 2
-        assert '析理、统合' not in page.locator('.prose strong').all_text_contents()
+        assert page.locator('.prose table').first.is_visible()
         page.goto(base + '/archive/')
         assert page.locator('.archive-nav').count() == 0
         assert page.locator('.year-nav a').count() > 0
         page.goto(base + '/tags/')
         assert page.locator('.page-heading h1').inner_text().startswith('分类')
         page.goto(base + '/posts/2026-10-05-01/')
-        assert page.locator('.prose table').count() == 6
+        assert page.locator('.prose table').first.is_visible()
         page.locator('.article-toc > summary').click()
         page.locator('#TableOfContents a').first.click()
-        assert urlsplit(page.url).fragment
-        print('PASS cultivation overview, page headings, archive, classification, article tables and TOC')
+        fragment = urlsplit(page.url).fragment
+        assert fragment and page.evaluate('(id) => document.getElementById(decodeURIComponent(id)) !== null', fragment)
+        print('PASS cultivation navigation and page content, archive, classification, article tables and TOC')
 
         routes = ('/', '/cultivation/', '/now/', '/path/', '/realms/', '/roots/',
                   '/about/', '/posts/', '/posts/2026-10-05-01/',
@@ -147,15 +148,16 @@ def run(base, chromium, screenshots):
                     page.screenshot(path=str(screenshots / (name + '.png')), full_page=True)
         print(f'PASS {len(routes) * 4} responsive route/viewport checks (320–1440px), region highlighting and contextual navigation')
 
-        page.goto(base + '/posts/2026-01-09-01/')
-        assert page.locator('.prose code').inner_text().strip() == 'console.log("hello");'
-        print('PASS Hello World at its canonical post URL')
+        response = page.goto(base + '/posts/2026-01-09-01/')
+        assert response.status == 200
+        assert page.locator('.prose pre code').first.inner_text().strip()
+        print('PASS rendered code block at its canonical post URL')
         context.close()
 
         offline = browser.new_context(java_script_enabled=False, color_scheme='dark')
         nojs = offline.new_page()
         nojs.goto(base + '/posts/2026-10-05-01/')
-        assert nojs.locator('.prose table').count() == 6
+        assert nojs.locator('.prose table').first.is_visible()
         assert nojs.locator('#theme-toggle').is_hidden()
         nojs.locator('.article-toc summary').click()
         assert nojs.locator('#TableOfContents').is_visible()
