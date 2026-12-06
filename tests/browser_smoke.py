@@ -69,17 +69,17 @@ def run(base, chromium, screenshots):
         page.goto(base + '/path/')
         assert page.locator('.article-heading .eyebrow').inner_text() == 'Sanctum / Path'
         page.goto(base + '/roots/')
-        assert '双主灵根' in page.locator('.prose').inner_text()
-        assert page.locator('.prose h2').all_text_contents() == ['灵根和功法', '文言总结']
+        assert '析理、统合' in page.locator('.prose strong').all_text_contents()
+        assert page.locator('.prose h2').all_text_contents() == ['灵根', '功法']
         assert page.locator('.theory-links').count() == 0
         page.goto(base + '/realms/')
         assert page.locator('.article-heading .eyebrow').inner_text() == 'Sanctum / Realms'
-        assert '当前修为尚待整理' in page.locator('.prose').inner_text()
+        assert page.locator('.prose h2').all_text_contents() == ['心境', '身境', '识境', '业境', '世境', '感境']
         assert page.locator('.theory-links').count() == 0
         page.goto(base + '/posts/2026-10-05-02/')
         assert page.locator('.prose h2').all_text_contents() == ['定义', '灵根谱系', '功法谱系']
         assert page.locator('.prose table').count() == 2
-        assert '双主灵根' not in page.locator('.prose').inner_text()
+        assert '析理、统合' not in page.locator('.prose strong').all_text_contents()
         page.goto(base + '/archive/')
         assert page.locator('.archive-nav').count() == 0
         assert page.locator('.year-nav a').count() > 0

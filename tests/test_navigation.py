@@ -72,10 +72,13 @@ class NavigationTest(unittest.TestCase):
         cls.tmp = TemporaryDirectory(prefix='sanctum-navigation-')
         cls.root = Path(cls.tmp.name)
         content = create_content(cls.root)
-        for name in ('now', 'path', 'about', 'roots', 'realms'):
-            source = ROOT / 'content' / (name + '.md')
-            if source.exists():
-                shutil.copyfile(source, content / source.name)
+        cls.path_description = 'A unique description from Path.'
+        for name, chinese in (('path', '道途'), ('about', '关于'), ('roots', '灵根'), ('realms', '境界')):
+            page = content / (name + '.md')
+            text = page.read_text().replace('lastmod:', f'chinese: {chinese}\nlastmod:')
+            if name == 'path':
+                text = text.replace('lastmod:', f'description: {cls.path_description}\nlastmod:')
+            page.write_text(text)
         cls.now_intro = 'A unique current practice from Now.'
         (content / 'now.md').write_text('---\ntitle: Now\nchinese: 今朝\nlastmod: 2025-04-02\n---\n' + cls.now_intro + '\n\n## SECTION_HEADING_NOT_SUMMARY\n\nA second current practice.\n')
         posts = content / 'posts'
@@ -152,7 +155,7 @@ class NavigationTest(unittest.TestCase):
                 main = self.html(route).split('<main', 1)[1].split('</main>', 1)[0]
                 self.assertNotIn('page-description', main)
                 self.assertNotIn('时间是经，标签是纬', main)
-        self.assertIn('世事从门前过，自有一室清静。', self.html('path'))
+        self.assertIn(self.path_description, self.html('path'))
         self.assertNotIn('一处居所 · 一份长期记录', self.html(''))
 
     def test_home_reads_now_and_shows_only_the_five_latest_articles(self):
