@@ -129,6 +129,31 @@ class NavigationTest(unittest.TestCase):
                 self.assertEqual([a['href'] for a in nav['section-nav'] if a.get('aria-current')],
                                  [f'/sanctum/{secondary}/'] if secondary else [])
 
+    def test_post_neighbors_follow_list_order_even_with_tied_dates(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            posts = create_content(root) / 'posts'
+            posts.mkdir()
+            for slug in ('2025-01-01-01', '2025-01-02-01', '2025-01-02-02'):
+                (posts / f'{slug}.md').write_text(
+                    f'---\ntitle: Entry {slug}\ndate: {slug[:10]}\n---\nBody.\n')
+            result, output = build_site(root)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            listing = Document((output / 'posts/index.html').read_text())
+            links = [url for url in listing.links if url.startswith('/sanctum/posts/2025-')]
+            self.assertEqual(len(links), 3)
+            for i, url in enumerate(links):
+                page = (output / url.removeprefix('/sanctum/') / 'index.html').read_text()
+                nav = Navigation(page).groups['post-navigation']
+                expected = []
+                if i + 1 < len(links):
+                    expected.append(links[i + 1])
+                if i > 0:
+                    expected.append(links[i - 1])
+                self.assertEqual([a['href'] for a in nav], expected)
+                self.assertEqual('更早一篇' in page, i + 1 < len(links))
+                self.assertEqual('更近一篇' in page, i > 0)
+
     def test_heading_browser_and_share_titles_use_the_same_page_label(self):
         cases = {
             'now': ('今朝', 'Now'), 'path': ('道途', 'Path'),
