@@ -1,9 +1,9 @@
-京華老宋体-GB · KingHwaOldSong-GB 3.000
-Font © Copyright 2022 TerryWang.All rights reserved.
-来源 https://huozi.cool/ （京華老宋体-GB 印通表字形）
-授权 https://huozi.cool/api/license-config
-免费商用，不允许修改字体，支持全媒体、电商、嵌入式、出版等场景。
-本站直接嵌入原版 TTF。
+汇文正楷 · 特里王 / 活字库
+https://huozi.cool/
+https://huozi.cool/api/fonts/newfonts_HWZHENGKAI/download
+授权说明 https://huozi.cool/api/license-config
+免商可修改。免费商用，允许修改字体，支持全媒体、电商、嵌入式、出版等场景。
+本站将原始 TTF 转换为 WOFF2，分为常用字和其余字符两份。
 
 JetBrains Mono Regular
 https://github.com/JetBrains/JetBrainsMono

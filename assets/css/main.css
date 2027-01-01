@@ -5,9 +5,17 @@
   unicode-range: U+0000-024F, U+1E00-1EFF, U+2190-21FF;
 }
 @font-face {
-  font-family: "KingHwaOldSong-GB";
-  src: local("KingHwaOldSongGB"), url("../fonts/KingHwaOldSong-GB.ttf") format("truetype");
+  font-family: "Huiwen ZhengKai";
+  size-adjust: 115%;
+  src: url("../fonts/huiwen-common.woff2") format("woff2");
   font-display: swap;
+}
+@font-face {
+  font-family: "Huiwen Extra";
+  size-adjust: 115%;
+  src: url("../fonts/huiwen-extra.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE10-FFEF, U+20000-323AF;
 }
 :root {
   color-scheme: light;
@@ -22,7 +30,7 @@
   --link: #2864a3;
   --soft: #f3f3f3;
   --code: #f0f0f0;
-  --type: "JetBrains Mono", "KingHwaOldSong-GB", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --type: "JetBrains Mono", "Huiwen ZhengKai", "Huiwen Extra", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -117,7 +125,7 @@ main { min-height: 55vh; }
 .prose blockquote p:last-child { margin: 0; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 3em 0; }
 .prose strong { font-weight: 600; }
-.prose code { font-family: "JetBrains Mono", ui-monospace, Consolas, "KingHwaOldSong-GB", monospace; font-size: .8em; padding: .15em .3em; background: var(--soft); border-radius: 2px; }
+.prose code { font-family: "JetBrains Mono", ui-monospace, Consolas, "Huiwen ZhengKai", "Huiwen Extra", monospace; font-size: .8em; padding: .15em .3em; background: var(--soft); border-radius: 2px; }
 .prose pre { max-width: 100%; overflow-x: auto; padding: 22px; background: var(--code); border: 1px solid var(--rule); line-height: 1.75; font-size: 14px; margin: 1.8em 0; }
 .prose pre code { font-size: 1em; padding: 0; background: transparent; }
 .highlight { max-width: 100%; }
