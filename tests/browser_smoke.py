@@ -103,6 +103,20 @@ def run(base, chromium, screenshots):
             for route in routes:
                 response = page.goto(base + route)
                 assert response.status == 200, route
+                is_post = route.startswith('/posts/') and route != '/posts/'
+                assert page.locator('.post-scroll button').count() == (2 if is_post else 0), route
+                if route == '/posts/2026-10-05-01/':
+                    up = page.locator('.post-scroll-up')
+                    down = page.locator('.post-scroll-down')
+                    assert up.is_hidden() and down.is_hidden()
+                    page.evaluate('window.scrollTo(0, 200)')
+                    up.wait_for()
+                    down.click()
+                    down.wait_for(state='hidden')
+                    page.wait_for_function('scrollY + innerHeight >= document.documentElement.scrollHeight - 1')
+                    up.click()
+                    up.wait_for(state='hidden')
+                    page.wait_for_function('scrollY <= 1')
                 title = page.locator('h1').evaluate('''heading => {
                     const copy = heading.cloneNode(true);
                     copy.querySelectorAll('span').forEach(span => span.remove());

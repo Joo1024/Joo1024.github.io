@@ -124,6 +124,13 @@ main { min-height: 55vh; }
 .later-notes { border-top: 1px solid var(--rule); margin-top: 3em; padding-top: 7px; }
 .later-notes h2 { margin-top: 1em; }
 .later-note h3 { font-size: 12px; color: var(--muted); margin-top: 26px; }
+.post-scroll { position: fixed; right: max(0px, min(4vw, (100vw - 768px) / 2), env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 2; }
+.post-scroll button { position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink); font-size: 22px; line-height: 1; opacity: .55; cursor: pointer; outline-offset: -4px; }
+.post-scroll .post-scroll-up { bottom: 46px; }
+.post-scroll button:is(:hover, :focus-visible, :active) { opacity: 1; }
+@media (max-width: 767px) {
+  .post-scroll button { width: var(--page-gutter); min-width: 24px; font-size: 18px; }
+}
 .post-navigation { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; border-top: 1px solid var(--rule); margin-top: 60px; padding-top: 25px; font-size: 15px; }
 .post-navigation > div:last-child { text-align: right; }
 .post-navigation span { display: block; color: var(--muted); font-size: 13px; margin-bottom: 8px; }
@@ -168,7 +175,7 @@ main { min-height: 55vh; }
     --rule: #ccc; --brand: #285447; --link: #2864a3; --soft: #f5f5f5; --code: #f5f5f5;
   }
   .site-shell { max-width: none; padding: 0; }
-  .site-header, .section-nav, .site-footer, .theme-toggle, .article-toc, .post-navigation, .skip-link { display: none; }
+  .site-header, .section-nav, .site-footer, .theme-toggle, .article-toc, .post-navigation, .post-scroll, .skip-link { display: none; }
   .prose { font-size: 12pt; }
   .prose pre { white-space: pre-wrap; }
 }
