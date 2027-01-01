@@ -6,13 +6,13 @@
 }
 @font-face {
   font-family: "Huiwen ZhengKai";
-  size-adjust: 115%;
+  size-adjust: 110%;
   src: url("../fonts/huiwen-common.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
   font-family: "Huiwen Extra";
-  size-adjust: 115%;
+  size-adjust: 110%;
   src: url("../fonts/huiwen-extra.woff2") format("woff2");
   font-display: swap;
   unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE10-FFEF, U+20000-323AF;
