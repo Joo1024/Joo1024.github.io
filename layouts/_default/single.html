@@ -19,8 +19,8 @@
   {{/* Match the posts list even when multiple articles have the same date. */}}
   {{ $posts := .CurrentSection.RegularPages.ByDate.Reverse }}
   <nav class="post-navigation" aria-label="按时间相邻的文章">
-    <div>{{ with $posts.Prev . }}<span>更早一篇</span><a href="{{ .RelPermalink }}">{{ .Title }} ←</a>{{ end }}</div>
-    <div>{{ with $posts.Next . }}<span>更近一篇</span><a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</div>
+    <div>{{ with $posts.Next . }}<span>更近一篇</span><a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}</div>
+    <div>{{ with $posts.Prev . }}<span>更早一篇</span><a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</div>
   </nav>
   {{ end }}
 </article>

@@ -146,10 +146,12 @@ class NavigationTest(unittest.TestCase):
                 page = (output / url.removeprefix('/sanctum/') / 'index.html').read_text()
                 nav = Navigation(page).groups['post-navigation']
                 expected = []
-                if i + 1 < len(links):
-                    expected.append(links[i + 1])
                 if i > 0:
                     expected.append(links[i - 1])
+                    self.assertIn(f'← Entry {Path(links[i - 1]).name}</a>', page)
+                if i + 1 < len(links):
+                    expected.append(links[i + 1])
+                    self.assertIn(f'Entry {Path(links[i + 1]).name} →</a>', page)
                 self.assertEqual([a['href'] for a in nav], expected)
                 self.assertEqual('更早一篇' in page, i + 1 < len(links))
                 self.assertEqual('更近一篇' in page, i > 0)
