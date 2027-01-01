@@ -5,7 +5,7 @@
   {{ partial "page-title.html" . }}
 </header>
 {{ with .Content }}<div class="prose section-intro">{{ . }}</div>{{ end }}
-{{ $entries := .RegularPages.ByDate.Reverse }}
+{{ $entries := partial "post-order.html" .RegularPages }}
 {{ with .Params.entries }}
   {{ $pages := slice }}
   {{ range . }}

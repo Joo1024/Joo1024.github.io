@@ -3,6 +3,6 @@
 <header class="page-heading">{{ partial "page-title.html" . }}</header>
 <nav class="year-nav" aria-label="选择年份">{{ range $posts.GroupByDate "2006" }}<a href="#year-{{ .Key }}">{{ .Key }}</a>{{ end }}</nav>
 {{ range $posts.GroupByDate "2006" }}
-<section class="year-group" id="year-{{ .Key }}"><h2>{{ .Key }}<span>{{ len .Pages }} 篇记录</span></h2>{{ partial "entry-list.html" .Pages.ByDate.Reverse }}</section>
+<section class="year-group" id="year-{{ .Key }}"><h2>{{ .Key }}<span>{{ len .Pages }} 篇记录</span></h2>{{ partial "entry-list.html" (partial "post-order.html" .Pages) }}</section>
 {{ else }}<p class="empty-state">时间的第一页，尚待落笔。</p>{{ end }}
 {{ end }}

@@ -141,7 +141,11 @@ class NavigationTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             listing = Document((output / 'posts/index.html').read_text())
             links = [url for url in listing.links if url.startswith('/sanctum/posts/2025-')]
-            self.assertEqual(len(links), 3)
+            self.assertEqual(links, [f'/sanctum/posts/{slug}/' for slug in
+                                     ('2025-01-02-02', '2025-01-02-01', '2025-01-01-01')])
+            for route in ('index.html', 'archive/index.html'):
+                doc = Document((output / route).read_text())
+                self.assertEqual([u for u in doc.links if u.startswith('/sanctum/posts/2025-')], links)
             for i, url in enumerate(links):
                 page = (output / url.removeprefix('/sanctum/') / 'index.html').read_text()
                 nav = Navigation(page).groups['post-navigation']

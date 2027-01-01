@@ -1,0 +1,2 @@
+{{/* Canonical post URLs end in YYYY-MM-DD-NN/, so both keys sort together. */}}
+{{ return (sort . "RelPermalink" "desc") }}
