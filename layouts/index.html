@@ -19,7 +19,7 @@
 {{ $posts := partial "posts.html" . }}
 <section class="recent-section" aria-labelledby="recent-heading">
   <div class="section-heading"><h2 id="recent-heading">最近落笔 <span>Recent posts</span></h2></div>
-  {{ partial "entry-list.html" (dict "pages" (first 5 $posts.ByDate.Reverse) "descriptions" false) }}
+  {{ partial "entry-list.html" (first 5 $posts.ByDate.Reverse) }}
 </section>
 {{ range $posts.ByLastmod.Reverse }}
 {{ if .Params.later_notes }}

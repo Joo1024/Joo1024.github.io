@@ -1,14 +1,12 @@
 (() => {
-  const up = document.querySelector('.post-scroll-up');
-  const down = document.querySelector('.post-scroll-down');
+  const up = document.querySelector('.page-scroll-up');
+  const down = document.querySelector('.page-scroll-down');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
-  let hasScrolled = false;
 
   function update() {
-    if (window.scrollY > 1) hasScrolled = true;
     up.hidden = window.scrollY <= 1;
-    down.hidden = !hasScrolled || window.scrollY + root.clientHeight >= root.scrollHeight - 1;
+    down.hidden = window.scrollY + root.clientHeight >= root.scrollHeight - 1;
   }
 
   function jump(top) {

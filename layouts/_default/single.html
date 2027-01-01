@@ -24,12 +24,4 @@
   </nav>
   {{ end }}
 </article>
-{{ if $isArticle }}
-<div class="post-scroll">
-  <button hidden type="button" class="post-scroll-up" aria-label="回到顶部" title="回到顶部">↑</button>
-  <button hidden type="button" class="post-scroll-down" aria-label="直达底部" title="直达底部">↓</button>
-</div>
-{{ $scroll := resources.Get "js/post-scroll.js" | minify | fingerprint }}
-<script defer src="{{ $scroll.RelPermalink }}" integrity="{{ $scroll.Data.Integrity }}"></script>
-{{ end }}
 {{ end }}

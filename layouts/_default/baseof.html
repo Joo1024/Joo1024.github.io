@@ -11,5 +11,11 @@
     <main id="main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
     {{ partial "footer.html" . }}
   </div>
+  <div class="page-scroll">
+    <button hidden type="button" class="page-scroll-up" aria-label="回到顶部" title="回到顶部">↑</button>
+    <button hidden type="button" class="page-scroll-down" aria-label="直达底部" title="直达底部">↓</button>
+  </div>
+  {{ $scroll := resources.Get "js/page-scroll.js" | minify | fingerprint }}
+  <script defer src="{{ $scroll.RelPermalink }}" integrity="{{ $scroll.Data.Integrity }}"></script>
 </body>
 </html>

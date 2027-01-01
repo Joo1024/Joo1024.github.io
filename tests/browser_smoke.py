@@ -103,12 +103,13 @@ def run(base, chromium, screenshots):
             for route in routes:
                 response = page.goto(base + route)
                 assert response.status == 200, route
-                is_post = route.startswith('/posts/') and route != '/posts/'
-                assert page.locator('.post-scroll button').count() == (2 if is_post else 0), route
+                up = page.locator('.page-scroll-up')
+                down = page.locator('.page-scroll-down')
+                assert page.locator('.page-scroll button').count() == 2, route
+                scrollable = page.evaluate('document.documentElement.scrollHeight > innerHeight + 1')
+                assert up.is_hidden() and down.is_visible() == scrollable, route
+                assert not page.locator('.entry-list .entry-meta, .entry-list .entry-description').count()
                 if route == '/posts/2026-10-05-01/':
-                    up = page.locator('.post-scroll-up')
-                    down = page.locator('.post-scroll-down')
-                    assert up.is_hidden() and down.is_hidden()
                     page.evaluate('window.scrollTo(0, 200)')
                     up.wait_for()
                     down.click()
